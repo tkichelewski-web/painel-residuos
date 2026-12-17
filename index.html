@@ -169,7 +169,7 @@ h3.sec{font-size:18px;margin:6px 0 10px}
 </section>
 
 <style>
-.bk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.bk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:20px}
 .bk button{border:1px solid var(--line);background:var(--card);padding:14px 12px;text-align:left;cursor:pointer;border-radius:2px;border-top:6px solid var(--c)}
 .bk button b{display:block;font-size:30px;font-weight:800;line-height:1.1}.bk button span{font-size:13px;font-weight:600}
 .bk button[aria-pressed=true]{background:var(--pale);outline:2px solid var(--g)}
@@ -178,7 +178,7 @@ h3.sec{font-size:18px;margin:6px 0 10px}
 h3.sec .lk{margin-left:10px;border:0;background:none;color:var(--link);font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;padding:0}
 </style>
 <section class="view" id="v-pendencias">
-<h2>Pendências e conferência</h2><p class="sub">MTRs que ainda não foram recebidos pelo destinador, recebidos sem CDF e registros com quantidade ou data a conferir no list.</p>
+<h2>Pendências e conferência</h2><p class="sub">MTRs ainda sem CDF (certificado de destinação final), situações a atualizar e registros com quantidade ou data a conferir no list.</p>
 <div class="bk" id="bk"></div>
 <h3 class="sec" id="bkT"></h3><div id="tB"></div>
 </section>
@@ -325,9 +325,9 @@ const trColor=(v,list)=>{const x=list.find(y=>y.tr===v);return GC[x?x.g:'Não in
 
 function visao(){
  const L=rows().filter(ativo);const T=ton(L);const V=ton(L.filter(x=>x.g==='Valorização'));const C1=ton(L.filter(x=>x.cl==='CLASSE I'));
- const fora=L.filter(x=>x.t==null).length;const pend=rows().filter(x=>x.s==='Salvo'&&x.dt&&x.dt<addD(-30)).length;
+ const fora=L.filter(x=>x.t==null).length;const pend=rows().filter(x=>x.s==='Salvo'&&!x.cdf&&x.dt&&x.dt<addD(-30)).length;
  document.getElementById('vt').textContent=`${L.length} MTRs e ${fmt(T,0)} toneladas destinadas no filtro atual`;
- document.getElementById('vs').textContent=(pend?`${pend} MTRs salvos há mais de 30 dias ainda não foram recebidos – veja em Pendências. `:'')+(fora?`${fora} MTRs com quantidade em litros, unidades ou a conferir ficam fora da soma em toneladas.`:'');
+ document.getElementById('vs').textContent=(pend?`${pend} MTRs salvos há mais de 30 dias ainda estão sem CDF – veja em Pendências. `:'')+(fora?`${fora} MTRs com quantidade em litros, unidades ou a conferir ficam fora da soma em toneladas.`:'');
  document.getElementById('kp').innerHTML=[
   ['k1',fmt(L.length,0),'MTRs emitidos',by(L)||'—','#l',''],
   ['k3',fmt(T,0)+' t','Resíduos destinados',`${fmt(T/Math.max(1,L.filter(x=>x.t!=null).length),1)} t por MTR, em média`,'',''],
@@ -335,7 +335,7 @@ function visao(){
   ['k4',pct(C1,T),'Classe I (perigosos)',`${fmt(C1,0)} t de resíduos Classe I`,'cl','CLASSE I']
  ].map(([c,n,t,s,k,v])=>`<button class="k ${c}" data-kk="${k}" data-kv="${esc(v)}"><b>${n}</b><span>${t}</span><small>${s}</small></button>`).join('');
  bars('cT','r',L,{max:12});bars('cTr','tr',L,{colorOf:trColor});bars('cD','de',L,{max:10,color:'#5a8a74'});bars('cC','cl',L,{color:'#FDB952'});
- bars('cU','u',L);bars('cS','sf',L,{color:'#B3DD64',order:[...new Set(L.map(x=>x.sf))].sort()});
+ bars('cU','u',L);bars('cS','sf',L,{color:'#B3DD64',order:[...new Set(L.map(x=>x.sf))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b))});
  const ks=[];for(let i=23;i>=0;i--)ks.push(shiftYM(curYM,-i));
  const LE=R.filter(x=>ativo(x)&&match(x,null,true));
  cols('cM','xM',ks,ks.map(m=>ton(LE.filter(x=>x.dt&&ym(x.dt)===m))),st.mes);}
@@ -350,7 +350,7 @@ function table(list,cols=COLS,sortable,motivo){
  const cs=motivo?[...cols,['fl','O que conferir']]:cols;
  return `<div class="scroll"><table class="stack"><thead><tr><th></th>${cs.map(([k,l])=>`<th ${sortable?`data-s="${k}" aria-sort="${st.sort[0]===k?(st.sort[1]>0?'ascending':'descending'):'none'}"`:''}>${l}</th>`).join('')}</tr></thead><tbody>${list.map(x=>`<tr><td><a href="${SITE}${x.id}" target="_blank" rel="noopener">Abrir</a></td>${cs.map(([k])=>{const v=x[k];
   if(k==='s')return `<td>${stB(v)}</td>`;
-  if(k==='dt'){const a=x.s==='Salvo'&&v&&v<addD(-30);return `<td class="${a?'al':''}">${br(v)}</td>`}
+  if(k==='dt'){const a=x.s==='Salvo'&&!x.cdf&&v&&v<addD(-30);return `<td class="${a?'al':''}">${br(v)}</td>`}
   if(k==='q')return `<td style="white-space:nowrap">${qtxt(x)}</td>`;
   if(k==='mtr')return `<td><b>${esc(v||'—')}</b></td>`;
   if(k==='fl')return `<td class="al">${esc(v)}</td>`;
@@ -373,9 +373,10 @@ document.getElementById('ms').addEventListener('change',e=>{st.mes=e.target.valu
 document.getElementById('mp').addEventListener('click',()=>{const m=shiftYM(st.mes,-1);if(m>=shiftYM(curYM,-35)){st.mes=m;save();destaques()}});
 document.getElementById('mn').addEventListener('click',()=>{const m=shiftYM(st.mes,1);if(m<=curYM){st.mes=m;save();destaques()}});
 
-const BK=[['salvo30','Salvos há mais de 30 dias, sem recebimento','#DF4636',x=>x.s==='Salvo'&&x.dt&&x.dt<addD(-30)],
- ['salvo','Salvos há até 30 dias','#FDB952',x=>x.s==='Salvo'&&!(x.dt&&x.dt<addD(-30))],
+const BK=[['salvo30','Salvos há mais de 30 dias, sem CDF','#DF4636',x=>x.s==='Salvo'&&!x.cdf&&x.dt&&x.dt<addD(-30)],
+ ['salvo','Salvos há até 30 dias, sem CDF','#FDB952',x=>x.s==='Salvo'&&!x.cdf&&!(x.dt&&x.dt<addD(-30))],
  ['semcdf','Recebidos sem CDF','#FDB952',x=>x.s==='Recebido'&&!x.cdf],
+ ['salvocdf','Com CDF, mas ainda como Salvo','#B3DD64',x=>x.s==='Salvo'&&!!x.cdf],
  ['conf','Quantidade ou data a conferir','#a7b2ad',x=>ativo(x)&&!!x.fl],
  ['sem','Sem situação','#a7b2ad',x=>x.s==='(em branco)']];
 function pendencias(){
@@ -427,7 +428,7 @@ const TS=[
  ['#cM','visao','Toneladas por mês','Cada coluna é um mês, pela data do MTR. Clique numa coluna para ver os destaques daquele mês.'],
  ['#cT','visao','Gráficos que filtram','Clique numa barra (resíduo, tratamento, destinador, classe, unidade ou safra) para filtrar por ela. Clique de novo para tirar.'],
  ['.mh','destaques','Destaques do mês','Escolha o mês aqui. A página mostra as toneladas do mês, a comparação com o mês anterior e um cartão para cada MTR.'],
- ['#bk','pendencias','Pendências e conferência','MTRs salvos que o destinador ainda não recebeu, recebidos sem CDF e registros com quantidade em litros, em unidades ou suspeita. Clique num bloco para ver a lista.'],
+ ['#bk','pendencias','Pendências e conferência','MTRs salvos ainda sem CDF, recebidos sem CDF, com CDF mas ainda como Salvo (situação a atualizar no list) e registros com quantidade em litros, unidades ou suspeita. Clique num bloco para ver a lista.'],
  ['#cp','lista','Lista completa','Clique no título de uma coluna para ordenar. Abrir leva ao item no list e o botão copia a tabela para o Excel.']];
 let ti=0;const tov=document.getElementById('tov'),thl=document.getElementById('thl'),tcd=document.getElementById('tcd');
 function tPos(){const el=document.querySelector(TS[ti][0]);if(!el)return;const r=el.getBoundingClientRect(),p=6;
