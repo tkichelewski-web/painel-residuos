@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel de Resíduos – Meio Ambiente</title>
+<meta name="claude:search" content="Painel de gerenciamento de resíduos do Meio Ambiente da Usina Santa Adélia, a partir do list MTR_USA: MTRs emitidos, toneladas por tipo de resíduo, classe, destinador e tratamento, destaques do mês, pendências de recebimento e CDF e registros a conferir, com filtros, guia de uso e tema claro ou escuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#07583C;--l:#B3DD64;--o:#FDB952;--r:#DF4636;--bg:light-dark(#f3f5f3,#0a2328);--card:light-dark(#fff,#0f3036);--ink:light-dark(#1b2b25,#e4efec);--mut:light-dark(#5b6b64,#9dbbb6);--line:light-dark(#dfe6e2,#1e4a50);--pale:light-dark(#e6f2dc,#16443f);--hero:light-dark(#07583C,#07483a);--link:light-dark(#07583C,#B3DD64)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Open Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h2{font-size:22px;font-weight:800;margin:0 0 4px;line-height:1.2}
+.sub{color:var(--mut);font-size:13px;margin:0 0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.suite{background:var(--g);color:#fff;height:48px;display:flex;align-items:center;gap:14px;padding:0 16px}
+.suite b{font-weight:600}.suite .s{flex:0 1 420px;margin:0 auto;background:#fff;color:#5b6b64;border-radius:4px;height:32px;display:flex;align-items:center;padding:0 12px;font-size:13px}
+.site{background:var(--g);color:#fff;border-top:1px solid #ffffff22}
+.site .wrap{display:flex;align-items:center;gap:16px;min-height:52px;flex-wrap:wrap}
+.hbtn{background:none;border:1px solid #ffffff88;color:#fff;border-radius:2px;height:36px;padding:0 12px;font-weight:600;cursor:pointer;font-size:13px}.hbtn:hover{background:#ffffff1a}
+.site .nm{font-weight:700;letter-spacing:.2px}.site nav{display:flex;gap:18px;align-items:center;font-size:14px;margin-left:auto;flex-wrap:wrap}.site nav a{color:#fff;text-decoration:none;opacity:.9}
+</style>
+<div class="suite"><b>SharePoint</b><div class="s">Pesquisar este site</div></div>
+<div class="site"><div class="wrap"><span class="nm">MEIO AMBIENTE</span><nav><a href="https://usinasantaadeliacombr.sharepoint.com/sites/MEIOAMBIENTE-DOC/SitePages/CollabHome.aspx">Página inicial</a><a href="https://usinasantaadeliacombr.sharepoint.com/sites/MEIOAMBIENTE-DOC/Lists/MTR_USA/AllItems.aspx">List de MTR</a><button class="hbtn" id="guia">Como usar</button><button class="hbtn" id="tema">Tema escuro</button></nav></div></div>
+
+<style>
+.hero{padding:24px 0 0}
+.hb{background:var(--hero);color:#fff;border-radius:2px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.hb .t{padding:30px 32px 26px}
+.pill{display:inline-block;background:var(--o);color:#3b2a00;font-weight:700;font-size:12px;padding:3px 12px;border-radius:99px}
+.hb h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;margin:14px 0 12px}
+.hb h1 span{color:var(--l)}
+.hb p{margin:0;opacity:.9;max-width:52ch;font-size:15px}
+.hb .art{position:relative;min-height:220px}
+.tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 24px 22px}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:#1b2b25;border:3px solid transparent;text-align:center;padding:4px}
+.tabs a:nth-child(1){background:var(--l)}.tabs a:nth-child(2){background:var(--o)}.tabs a:nth-child(3){background:#fff}.tabs a:nth-child(4){background:var(--r);color:#fff}
+.tabs a[aria-current]{border-color:#fff;box-shadow:inset 0 -5px 0 #1b2b25}
+@media(max-width:760px){.hb{grid-template-columns:1fr}.hb .art{display:none}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 16px 16px}.hb .t{padding:22px 20px}}
+</style>
+<header class="hero wrap"><div class="hb">
+<div class="t"><span class="pill">SSMA - MEIO AMBIENTE</span>
+<h1>Gerenciamento de resíduos <span>em um só painel.</span></h1>
+<p>MTRs emitidos, toneladas destinadas por tipo, classe e destino, e o que ainda falta receber, lidos do list MTR_USA do site de Meio Ambiente.</p></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+<circle cx="335" cy="52" r="26" fill="#FDB952"/>
+<circle cx="200" cy="130" r="98" fill="none" stroke="#B3DD64" stroke-width="2" stroke-dasharray="3 7"/>
+<circle cx="200" cy="130" r="72" fill="#B3DD64"/>
+<rect x="166" y="104" width="68" height="78" rx="6" fill="#07583C"/>
+<rect x="158" y="92" width="84" height="12" rx="4" fill="#07583C"/><rect x="188" y="84" width="24" height="10" rx="3" fill="#07583C"/>
+<path d="M186 118v50M200 118v50M214 118v50" stroke="#B3DD64" stroke-width="5" stroke-linecap="round"/>
+<circle cx="238" cy="170" r="20" fill="#FDB952" stroke="#07583C" stroke-width="4"/><path d="M228 170l7 7 13-14" stroke="#07583C" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M60 240c0-60 10-100 30-130M90 110c-14-4-24 2-30 14 14 2 24-4 30-14zM74 170c-14-6-26 0-32 12 14 4 26-2 32-12zM340 240c0-50-8-86-24-112M316 128c12-6 24-2 30 10-12 4-24 0-30-10zM330 180c12-6 24 0 28 12-12 2-22-2-28-12z" stroke="#B3DD64" stroke-width="3" fill="none"/>
+</svg></div>
+<nav class="tabs" id="tabs"><a href="#visao">Visão geral</a><a href="#destaques">Destaques do mês</a><a href="#pendencias">Pendências</a><a href="#lista">Lista completa</a></nav>
+</div></header>
+
+<style>
+.fb{position:relative;z-index:20;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.fr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ms{position:relative}
+.ms>summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--card);border:1px solid var(--line);border-radius:2px;font-size:14px;white-space:nowrap}
+.ms>summary::-webkit-details-marker{display:none}
+.ms>summary::after{content:"";width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);margin-left:4px}
+.ms.on>summary{border-color:var(--g);box-shadow:inset 0 -3px 0 var(--l);font-weight:600}
+.ms .pn{position:absolute;top:calc(100% + 4px);left:0;width:min(340px,86vw);max-height:360px;overflow:auto;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px #0003;padding:8px;z-index:30}
+.ms .pn input[type=search]{width:100%;height:36px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}
+.ms label{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;font-size:14px;cursor:pointer}
+.ms label:hover{background:var(--pale)}.ms label i{margin-left:auto;font-style:normal;color:var(--mut);font-size:12px}
+.ms .ac{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}
+.ms .ac button{border:0;background:none;color:var(--link);font-weight:600;font-size:13px;cursor:pointer;padding:4px}
+.q{flex:1 1 220px;height:40px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;border-radius:2px}
+.dt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.dt input{height:40px;border:1px solid var(--line);background:var(--card);padding:0 8px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13px;align-items:center}
+.chip{background:var(--pale);border:0;border-radius:99px;padding:4px 10px;cursor:pointer}.chip:hover{text-decoration:line-through}
+.clr{border:0;background:none;color:var(--r);font-weight:700;cursor:pointer;font-size:13px}
+.cnt{color:var(--mut)}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+@media(min-width:900px){.fb{position:sticky;top:0}}
+.ft{display:none;height:44px;border:1px solid var(--g);background:var(--card);font-weight:700;padding:0 16px;cursor:pointer;border-radius:2px}
+@media(max-width:760px){.suite .s{display:none}.ft{display:inline-block}.fr.hide>:not(.q){display:none}.fr .q{flex-basis:100%}}
+</style>
+<section class="fb" aria-label="Filtros"><div class="wrap">
+<button class="ft" id="ft" aria-expanded="false">Filtros</button>
+<div class="fr hide" id="fr"><input class="q" id="q" type="search" placeholder="Buscar MTR, CDF, resíduo, destinador, transportador…" aria-label="Buscar"></div>
+<div class="chips" id="chips"></div>
+</div></section>
+
+<style>
+main{padding:24px 0 48px}
+.view{display:none}.view.on{display:block}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.k{padding:18px 18px 16px;border-radius:2px;cursor:pointer;border:0;text-align:left;display:block;width:100%}
+.k b{display:block;font-size:44px;font-weight:800;line-height:1}
+.k span{display:block;font-weight:700;margin-top:8px;font-size:15px;line-height:1.25}
+.k small{display:block;font-size:12px;margin-top:8px;opacity:.85}
+.k1{background:var(--g);color:#fff}.k2{background:var(--o);color:#2b1f00}.k3{background:var(--l);color:#1b2b25}.k4{background:var(--pale);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);padding:18px;border-radius:2px}
+.box h3{margin:0 0 2px;font-size:16px;font-weight:700}.box .sub{margin-bottom:12px}
+.wide{grid-column:1/-1}
+@media(max-width:860px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+.br{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:3px 0;cursor:pointer;font-size:13px;border-radius:2px}
+.br:hover{background:var(--pale)}.br .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr{height:14px;background:light-dark(#eef2ef,#173f44);display:flex;border-radius:0 4px 4px 0;overflow:hidden}
+.tr i{display:block;height:100%;border-right:2px solid var(--card)}.tr i:last-child{border-right:0;border-radius:0 4px 4px 0}
+.br .n{text-align:right;font-weight:700}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-bottom:10px}.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:-1px}
+.cols{display:flex;align-items:flex-end;gap:3px;height:180px;padding-top:18px;border-bottom:1px solid var(--line)}
+.cols button{flex:1;border:0;padding:0;background:none;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;position:relative}
+.cols button i{display:block;width:100%;max-width:26px;background:var(--g);border-radius:4px 4px 0 0;min-height:2px}
+.cols button.cur i{background:var(--o)}
+.cols button em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:2px}
+.cols button:hover i{background:var(--l)}
+.xl{display:flex;gap:3px;font-size:10px;color:var(--mut);margin-top:4px}.xl span{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden}
+@media(max-width:900px){.xl.dense span:nth-child(even){visibility:hidden}}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-visao">
+<h2 id="vt"></h2><p class="sub" id="vs"></p>
+<div class="kp" id="kp"></div>
+<div class="grid">
+<div class="box wide"><h3>Toneladas destinadas por mês – últimos 24 meses</h3><p class="sub">Pela data do MTR, sem os cancelados. Clique num mês para ver os destaques dele.</p><div class="cols" id="cM"></div><div class="xl" id="xM"></div></div>
+<div class="box"><h3>Por tipo de resíduo</h3><p class="sub">Toneladas – os 12 tipos com mais volume. Clique para filtrar.</p><div id="cT"></div></div>
+<div class="box"><h3>Por destino (tratamento)</h3><p class="sub" >Toneladas. Verde: valorização · laranja: triagem e transbordo · vermelho: aterro e tratamento</p><div id="cTr"></div></div>
+<div class="box"><h3>Por destinador</h3><p class="sub">Toneladas – os 10 maiores</p><div id="cD"></div></div>
+<div class="box"><h3>Por classe</h3><p class="sub">Toneladas por classe do resíduo</p><div id="cC"></div></div>
+<div class="box"><h3>Por unidade</h3><p class="sub">Toneladas e MTRs por unidade</p><div id="cU"></div></div>
+<div class="box"><h3>Por safra</h3><p class="sub">Toneladas por safra (abril a março)</p><div id="cS"></div></div>
+</div>
+</section>
+
+<style>
+.mh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.mh button,.mh select{height:44px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600;border-radius:2px;cursor:pointer}
+.mh select{font-size:16px}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-bottom:20px}
+.bn{background:var(--o);color:#2b1f00;padding:22px;border-radius:2px}
+.bn b{font-size:64px;font-weight:800;line-height:1;display:block}.bn span{font-weight:700;font-size:17px}.bn small{display:block;margin-top:10px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:24px}
+.cd{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--g);padding:16px;display:flex;flex-direction:column;gap:6px;border-radius:2px}
+.cd .tp{font-size:12px;font-weight:700;color:var(--g);background:var(--pale);align-self:flex-start;padding:2px 10px;border-radius:99px}
+:root[data-theme=dark] .cd .tp{color:var(--l)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cd .tp{color:var(--l)}}
+.cd h4{margin:2px 0;font-size:16px;line-height:1.3}
+.cd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:4px 0 0;font-size:13px}.cd dt{color:var(--mut)}.cd dd{margin:0;overflow-wrap:anywhere}
+.cd a{font-weight:600;font-size:13px;margin-top:auto;padding-top:6px}
+.empty{padding:22px;background:var(--card);border:1px dashed var(--line);color:var(--mut);margin-bottom:24px}
+h3.sec{font-size:18px;margin:6px 0 10px}
+@media(max-width:760px){.big{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-destaques">
+<div class="mh"><button id="mp" aria-label="Mês anterior">‹</button><select id="ms" aria-label="Mês"></select><button id="mn" aria-label="Próximo mês">›</button></div>
+<div class="big"><div class="bn" id="bn"></div><div class="box"><h3>Toneladas do mês por tipo de resíduo</h3><p class="sub">MTRs com data no mês escolhido, sem os cancelados</p><div id="cMo"></div></div></div>
+<h3 class="sec" id="dE">MTRs do mês</h3><div class="cards" id="cdE"></div>
+</section>
+
+<style>
+.bk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.bk button{border:1px solid var(--line);background:var(--card);padding:14px 12px;text-align:left;cursor:pointer;border-radius:2px;border-top:6px solid var(--c)}
+.bk button b{display:block;font-size:30px;font-weight:800;line-height:1.1}.bk button span{font-size:13px;font-weight:600}
+.bk button[aria-pressed=true]{background:var(--pale);outline:2px solid var(--g)}
+@media(max-width:1100px){.bk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.bk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+h3.sec .lk{margin-left:10px;border:0;background:none;color:var(--link);font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;padding:0}
+</style>
+<section class="view" id="v-pendencias">
+<h2>Pendências e conferência</h2><p class="sub">MTRs que ainda não foram recebidos pelo destinador, recebidos sem CDF e registros com quantidade ou data a conferir no list.</p>
+<div class="bk" id="bk"></div>
+<h3 class="sec" id="bkT"></h3><div id="tB"></div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:13px}
+th{text-align:left;font-weight:700;padding:9px 10px;border-bottom:2px solid var(--g);white-space:nowrap;cursor:pointer;user-select:none;background:var(--card)}
+th[aria-sort=ascending]::after{content:" ▲";font-size:10px}th[aria-sort=descending]::after{content:" ▼";font-size:10px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:var(--pale)}
+.st{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--c);color:var(--fc,#1b2b25)}
+.al{color:var(--r);font-weight:700}
+.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tb button,.pg button{height:40px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600;cursor:pointer;border-radius:2px}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px}
+.note{font-size:12px;color:var(--mut);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<section class="view" id="v-lista">
+<div class="tb"><div><h2>Lista completa</h2><p class="sub" id="ls" style="margin:0"></p></div><button id="cp">Copiar tabela (CSV)</button></div>
+<div id="tL"></div><div class="pg" id="pg"></div>
+</section>
+
+<p class="note" id="nt">Carregando os dados do list de MTR…</p>
+</main>
+
+<style>
+.tov{position:fixed;inset:0;z-index:100;display:none}.tov.on{display:block}
+.thl{position:fixed;border:3px solid var(--o);border-radius:4px;box-shadow:0 0 0 9999px #0009;transition:all .25s;pointer-events:none}
+.tcd{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border-top:6px solid var(--g);padding:18px;box-shadow:0 10px 30px #0006;border-radius:2px}
+.tcd small{color:var(--mut);font-weight:700}.tcd h3{margin:4px 0 6px;font-size:18px}.tcd p{margin:0 0 14px;font-size:14px}
+.tcd .tb2{display:flex;gap:8px;justify-content:flex-end}
+.tcd button{height:40px;padding:0 14px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;border-radius:2px}
+.tcd button.pr{background:var(--g);color:#fff;border-color:var(--g)}.tcd .sk{margin-right:auto;border:0;color:var(--mut)}
+</style>
+<div class="tov" id="tov" role="dialog" aria-modal="true" aria-labelledby="tTi"><div class="thl" id="thl"></div><div class="tcd" id="tcd"><small id="tSt"></small><h3 id="tTi"></h3><p id="tTx"></p><div class="tb2"><button class="sk" id="tX">Fechar</button><button id="tB">Voltar</button><button class="pr" id="tN">Próximo</button></div></div></div>
+<script>
+{
+const SB='https://umpctnchhmyvpjwxllaj.supabase.co',SK='sb_publishable_lxiF04jATB1HMLINX-FvOg_3JOjXxrQ';
+const SITE='https://usinasantaadeliacombr.sharepoint.com/sites/MEIOAMBIENTE-DOC/Lists/MTR_USA/DispForm.aspx?ID=';
+let R=[],CARGA='';
+const nv=v=>v==null?'':String(v).replace(/\s+/g,' ').trim();
+const chave=v=>nv(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/substacias/g,'substancias').replace(/erieli/g,'eireli').replace(/\s*-\s*me$/,'').replace(/[^a-z0-9]+/g,' ').trim();
+function canon(rows,k){const g={};rows.forEach(x=>{const v=x[k];if(!v)return;const c=chave(v);(g[c]=g[c]||{})[v]=(g[c][v]||0)+1});const m={};for(const c in g)m[c]=Object.entries(g[c]).sort((a,b)=>b[1]-a[1])[0][0];rows.forEach(x=>{if(x[k])x[k]=m[chave(x[k])]})}
+const VAL=['reciclagem','rerrefino','refino','recuperacao energetica','blendagem para coprocessamento','coprocessamento'];
+const grupo=t=>{const c=chave(t);if(!c)return 'Não informado';if(VAL.includes(c))return 'Valorização';if(c.includes('triagem'))return 'Triagem e transbordo';return 'Aterro e tratamento'};
+const safra=d=>{if(!d)return '';const y=+d.slice(2,4),m=+d.slice(5,7);return m>=4?`${y}/${y+1}`:`${String(y-1).padStart(2,'0')}/${y}`};
+async function carregar(){
+ const out=[];let de=0;
+ while(true){const r=await fetch(SB+'/rest/v1/mtr?select=*&order=id',{headers:{apikey:SK,Authorization:'Bearer '+SK,Range:`${de}-${de+999}`}});
+  if(!r.ok)throw new Error('Supabase respondeu '+r.status);const j=await r.json();out.push(...j);if(j.length<1000)break;de+=1000;}
+ R=out.map(x=>{const un=nv(x.un).toUpperCase(),q=x.qtd==null?null:+x.qtd;let t=null,fl='';
+  if(q==null||isNaN(q))fl='Sem quantidade';
+  else if(un==='TN'){if(q>100)fl='Mais de 100 t num MTR: conferir se não é kg';else t=q}
+  else if(un==='KG')t=q/1000;
+  else fl=`Unidade ${un||'em branco'}: fica fora da soma em toneladas`;
+  if(t===0&&!fl)fl='Quantidade zero';
+  const dt=nv(x.data);if(!dt)fl=fl?fl+' · sem data':'Sem data';
+  return {id:x.id,u:nv(x.unidade),dt,mtr:nv(x.mtr),cdf:nv(x.cdf),cod:nv(x.codigo),tp:nv(x.transportador),de:nv(x.destinador),es:nv(x.estado),r:nv(x.identificacao),cl:nv(x.classe).toUpperCase(),q,un,t,tr:nv(x.tratamento),s:nv(x.situacao)||'(em branco)',sf:safra(dt),fl}});
+ for(const k of ['tp','de','r','tr'])canon(R,k);
+ R.forEach(x=>{x.g=grupo(x.tr);if(!x.tr)x.tr='(em branco)';if(!x.cl)x.cl='(em branco)'});
+ CARGA=out.reduce((a,x)=>x.carga>a?x.carga:a,'');}
+const UN={JB:'Jaboticabal (JB)',PB:'Pereira Barreto (PB)',PI:'Pioneiros (PI)'};
+const SC={'Recebido':['#07583C','#fff'],'Salvo':['#FDB952'],'Cancelado':['#a7b2ad'],'(em branco)':['#d9dfdc']};
+const GC={'Valorização':'#07583C','Triagem e transbordo':'#FDB952','Aterro e tratamento':'#DF4636','Não informado':'#a7b2ad'};
+const FL=[['u','Unidade'],['sf','Safra'],['s','Situação'],['r','Tipo de resíduo'],['cl','Classe'],['tr','Tratamento'],['de','Destinador'],['tp','Transportador'],['es','Estado físico']];
+const MN=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MNL=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const br=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'—';
+const vlab=(k,v)=>v===''&&k!=='sf'?'(em branco)':k==='u'?(UN[v]||v):k==='sf'?(v?'Safra '+v:'Sem data'):v;
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();const TODAY=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+const addD=n=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const ym=s=>s.slice(0,7);
+const curYM=TODAY.slice(0,7);
+const shiftYM=(m,n)=>{let y=+m.slice(0,4),mo=+m.slice(5,7)-1+n;y+=Math.floor(mo/12);mo=((mo%12)+12)%12;return y+'-'+pad(mo+1)};
+const ymLab=(m,long)=>long?MNL[+m.slice(5,7)-1]+' de '+m.slice(0,4):MN[+m.slice(5,7)-1]+'/'+m.slice(2,4);
+const fmt=(n,d=1)=>(n||0).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const ton=l=>l.reduce((a,x)=>a+(x.t||0),0);
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+const ativo=x=>x.s!=='Cancelado';
+const qtxt=x=>x.q==null?'—':fmt(x.q,3)+' '+(x.un||'');
+
+let st={sel:{},q:'',de:'',ate:'',view:'visao',mes:curYM,bk:'salvo30',sort:['dt',-1],page:0};
+try{const s=JSON.parse(localStorage.getItem('painelMtr')||'{}');if(s.sel)st.sel=s.sel;if(s.mes)st.mes=s.mes}catch(e){}
+const save=()=>{try{localStorage.setItem('painelMtr',JSON.stringify({sel:st.sel,mes:st.mes}))}catch(e){}};
+
+/* filtros */
+const fr=document.getElementById('fr');
+fr.insertAdjacentHTML('beforeend',FL.map(([k,l])=>`<details class="ms" id="f-${k}"><summary>${l}</summary><div class="pn"><div class="ac"><button data-a="all">Marcar todos</button><button data-a="none">Limpar</button></div><input type="search" placeholder="Procurar" aria-label="Procurar em ${l}"><div class="ops"></div></div></details>`).join('')+
+`<span class="dt">Data do MTR de <input type="date" id="de" aria-label="Data do MTR de"> até <input type="date" id="ate" aria-label="Data do MTR até"></span>`);
+function match(x,skip,noDate){
+ for(const [k] of FL){if(k===skip)continue;const v=st.sel[k];if(v&&v.length&&!v.includes(x[k]))return false}
+ if(!noDate){if(st.de&&(!x.dt||x.dt<st.de))return false;if(st.ate&&(!x.dt||x.dt>st.ate))return false}
+ if(st.q){const q=st.q.toLowerCase();if(!(x.mtr+' '+x.cdf+' '+x.cod+' '+x.r+' '+x.de+' '+x.tp+' '+x.tr+' '+x.cl).toLowerCase().includes(q))return false}
+ return true}
+const rows=noDate=>R.filter(x=>match(x,null,noDate));
+function drawOpts(){
+ for(const [k,l] of FL){
+  const el=document.getElementById('f-'+k),base=R.filter(x=>match(x,k)),cnt={};
+  base.forEach(x=>cnt[x[k]]=(cnt[x[k]]||0)+1);
+  const all=[...new Set(R.map(x=>x[k]))].sort((a,b)=>k==='sf'?b.localeCompare(a):k==='s'?Object.keys(SC).indexOf(a)-Object.keys(SC).indexOf(b):(cnt[b]||0)-(cnt[a]||0)||a.localeCompare(b));
+  const sel=st.sel[k]||[];const f=el.querySelector('input[type=search]').value.toLowerCase();
+  el.querySelector('.ops').innerHTML=all.filter(v=>!f||vlab(k,v).toLowerCase().includes(f)).map(v=>`<label><input type="checkbox" value="${esc(v)}" ${sel.includes(v)?'checked':''}> <span>${esc(vlab(k,v))}</span><i>${cnt[v]||0}</i></label>`).join('');
+  el.classList.toggle('on',sel.length>0);
+  el.querySelector('summary').textContent=l+(sel.length?` (${sel.length})`:'');
+ }
+ const n=FL.reduce((a,[k])=>a+((st.sel[k]||[]).length?1:0),0)+(st.de||st.ate?1:0);document.getElementById('ft').textContent='Filtros'+(n?` (${n})`:'')}
+fr.addEventListener('change',e=>{
+ const d=e.target.closest('.ms');if(d&&e.target.type==='checkbox'){const k=d.id.slice(2);const s=new Set(st.sel[k]||[]);e.target.checked?s.add(e.target.value):s.delete(e.target.value);st.sel[k]=[...s];upd()}
+ if(e.target.id==='de'||e.target.id==='ate'){st[e.target.id]=e.target.value;upd()}});
+fr.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value.trim();upd()}else if(e.target.closest('.ms')&&e.target.type==='search')drawOpts()});
+fr.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.closest('.ms').id.slice(2);
+ st.sel[k]=b.dataset.a==='none'?[]:[...b.closest('.pn').querySelectorAll('.ops input')].map(i=>i.value);upd()});
+document.addEventListener('click',e=>{document.querySelectorAll('.ms[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+function chips(){
+ const c=[];for(const [k,l] of FL)(st.sel[k]||[]).forEach(v=>c.push(`<button class="chip" data-k="${k}" data-v="${esc(v)}" title="Remover">${esc(l)}: ${esc(vlab(k,v))} ✕</button>`));
+ if(st.de||st.ate)c.push(`<button class="chip" data-k="_d">Data ${st.de?br(st.de):'…'} a ${st.ate?br(st.ate):'…'} ✕</button>`);
+ if(st.q)c.push(`<button class="chip" data-k="_q">Busca: ${esc(st.q)} ✕</button>`);
+ const n=rows().length;
+ document.getElementById('chips').innerHTML=`<span class="cnt">${n} de ${R.length} MTRs</span>`+(c.length?c.join('')+'<button class="clr" id="clr">Limpar filtros</button>':'');}
+document.getElementById('chips').addEventListener('click',e=>{
+ if(e.target.id==='clr'){st.sel={};st.de=st.ate=st.q='';document.getElementById('q').value=document.getElementById('de').value=document.getElementById('ate').value='';return upd()}
+ const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;
+ if(k==='_d'){st.de=st.ate='';document.getElementById('de').value=document.getElementById('ate').value=''}
+ else if(k==='_q'){st.q='';document.getElementById('q').value=''}
+ else st.sel[k]=st.sel[k].filter(v=>v!==b.dataset.v);upd()});
+const toggle=(k,v)=>{const s=new Set(st.sel[k]||[]);s.has(v)?s.delete(v):s.add(v);st.sel[k]=[...s];upd()};
+
+/* gráficos (em toneladas) */
+function bars(id,k,list,{max,color='#07583C',colorOf,order}={}){
+ const t={},n={};list.forEach(x=>{t[x[k]]=(t[x[k]]||0)+(x.t||0);n[x[k]]=(n[x[k]]||0)+1});
+ let e=Object.keys(n).map(v=>[v,t[v],n[v]]).sort((a,b)=>order?order.indexOf(a[0])-order.indexOf(b[0]):b[1]-a[1]||b[2]-a[2]);if(max)e=e.slice(0,max);
+ const top=Math.max(0.001,...e.map(x=>x[1]));
+ document.getElementById(id).innerHTML=e.length?e.map(([v,tt,nn])=>`<div class="br" data-k="${k}" data-v="${esc(v)}" title="${esc(vlab(k,v))}: ${fmt(tt)} t em ${nn} MTRs"><span class="lb">${esc(vlab(k,v))}</span><span class="tr"><i style="width:${tt/top*100}%;background:${colorOf?colorOf(v,list):color}"></i></span><span class="n">${fmt(tt,tt<10?1:0)}</span></div>`).join(''):'<p class="sub">Nada no filtro atual.</p>';}
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.br');if(b)toggle(b.dataset.k,b.dataset.v)});
+function cols(id,xid,keys,vals,cur){
+ const top=Math.max(0.001,...vals);
+ document.getElementById(id).innerHTML=keys.map((m,i)=>`<button data-m="${m}" class="${m===cur?'cur':''}" title="${ymLab(m,1)}: ${fmt(vals[i])} t"><em>${vals[i]?fmt(vals[i],0):''}</em><i style="height:${vals[i]/top*100}%"></i></button>`).join('');
+ const xl=document.getElementById(xid);xl.classList.toggle('dense',keys.length>14);xl.innerHTML=keys.map(m=>`<span>${ymLab(m)}</span>`).join('');}
+document.getElementById('cM').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.mes=b.dataset.m;save();location.hash='destaques'}});
+const by=a=>['JB','PB','PI'].map(u=>[u,a.filter(x=>x.u===u).length]).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(' · ');
+const trColor=(v,list)=>{const x=list.find(y=>y.tr===v);return GC[x?x.g:'Não informado']};
+
+function visao(){
+ const L=rows().filter(ativo);const T=ton(L);const V=ton(L.filter(x=>x.g==='Valorização'));const C1=ton(L.filter(x=>x.cl==='CLASSE I'));
+ const fora=L.filter(x=>x.t==null).length;const pend=rows().filter(x=>x.s==='Salvo'&&x.dt&&x.dt<addD(-30)).length;
+ document.getElementById('vt').textContent=`${L.length} MTRs e ${fmt(T,0)} toneladas destinadas no filtro atual`;
+ document.getElementById('vs').textContent=(pend?`${pend} MTRs salvos há mais de 30 dias ainda não foram recebidos – veja em Pendências. `:'')+(fora?`${fora} MTRs com quantidade em litros, unidades ou a conferir ficam fora da soma em toneladas.`:'');
+ document.getElementById('kp').innerHTML=[
+  ['k1',fmt(L.length,0),'MTRs emitidos',by(L)||'—','#l',''],
+  ['k3',fmt(T,0)+' t','Resíduos destinados',`${fmt(T/Math.max(1,L.filter(x=>x.t!=null).length),1)} t por MTR, em média`,'',''],
+  ['k2',pct(V,T),'Com valorização',`${fmt(V,0)} t em reciclagem, rerrefino e recuperação energética`,'g','Valorização'],
+  ['k4',pct(C1,T),'Classe I (perigosos)',`${fmt(C1,0)} t de resíduos Classe I`,'cl','CLASSE I']
+ ].map(([c,n,t,s,k,v])=>`<button class="k ${c}" data-kk="${k}" data-kv="${esc(v)}"><b>${n}</b><span>${t}</span><small>${s}</small></button>`).join('');
+ bars('cT','r',L,{max:12});bars('cTr','tr',L,{colorOf:trColor});bars('cD','de',L,{max:10,color:'#5a8a74'});bars('cC','cl',L,{color:'#FDB952'});
+ bars('cU','u',L);bars('cS','sf',L,{color:'#B3DD64',order:[...new Set(L.map(x=>x.sf))].sort()});
+ const ks=[];for(let i=23;i>=0;i--)ks.push(shiftYM(curYM,-i));
+ const LE=R.filter(x=>ativo(x)&&match(x,null,true));
+ cols('cM','xM',ks,ks.map(m=>ton(LE.filter(x=>x.dt&&ym(x.dt)===m))),st.mes);}
+document.getElementById('kp').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;const k=b.dataset.kk,v=b.dataset.kv;
+ if(k==='#l')location.hash='lista';else if(k==='g'){st.sel.tr=[...new Set(R.filter(x=>x.g==='Valorização').map(x=>x.tr))];upd()}else if(k)toggle(k,v)});
+
+/* tabelas */
+const stB=s=>`<span class="st" style="--c:${SC[s]?.[0]||'#ccc'};--fc:${SC[s]?.[1]||'#1b2b25'}">${esc(s)}</span>`;
+const COLS=[['mtr','MTR'],['dt','Data'],['u','Unid.'],['r','Resíduo'],['cl','Classe'],['q','Quantidade'],['de','Destinador'],['tr','Tratamento'],['s','Situação'],['cdf','CDF']];
+function table(list,cols=COLS,sortable,motivo){
+ if(!list.length)return '<div class="empty">Nenhum MTR no filtro atual.</div>';
+ const cs=motivo?[...cols,['fl','O que conferir']]:cols;
+ return `<div class="scroll"><table class="stack"><thead><tr><th></th>${cs.map(([k,l])=>`<th ${sortable?`data-s="${k}" aria-sort="${st.sort[0]===k?(st.sort[1]>0?'ascending':'descending'):'none'}"`:''}>${l}</th>`).join('')}</tr></thead><tbody>${list.map(x=>`<tr><td><a href="${SITE}${x.id}" target="_blank" rel="noopener">Abrir</a></td>${cs.map(([k])=>{const v=x[k];
+  if(k==='s')return `<td>${stB(v)}</td>`;
+  if(k==='dt'){const a=x.s==='Salvo'&&v&&v<addD(-30);return `<td class="${a?'al':''}">${br(v)}</td>`}
+  if(k==='q')return `<td style="white-space:nowrap">${qtxt(x)}</td>`;
+  if(k==='mtr')return `<td><b>${esc(v||'—')}</b></td>`;
+  if(k==='fl')return `<td class="al">${esc(v)}</td>`;
+  return `<td>${esc(vlab(k,v)||'—')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;}
+
+function destaques(){
+ const LE=R.filter(x=>ativo(x)&&match(x,null,true));
+ const ms=document.getElementById('ms');const opts=[];for(let i=0;i<36;i++)opts.push(shiftYM(curYM,-i));
+ if(!opts.includes(st.mes))st.mes=curYM;
+ ms.innerHTML=opts.map(m=>`<option value="${m}" ${m===st.mes?'selected':''}>${ymLab(m,1)} – ${LE.filter(x=>x.dt&&ym(x.dt)===m).length} MTRs</option>`).join('');
+ const E=LE.filter(x=>x.dt&&ym(x.dt)===st.mes).sort((a,b)=>b.dt.localeCompare(a.dt)||b.id-a.id);
+ const P=LE.filter(x=>x.dt&&ym(x.dt)===shiftYM(st.mes,-1));const tE=ton(E),tP=ton(P);const rec=E.filter(x=>x.s==='Recebido').length;
+ document.getElementById('bn').innerHTML=`<b>${fmt(tE,tE<10?1:0)} t</b><span>em ${E.length} ${E.length===1?'MTR':'MTRs'} de ${ymLab(st.mes,1).toLowerCase()}</span><small>${rec} recebidos · ${E.length-rec} ainda salvos<br>${fmt(tP,0)} t em ${ymLab(shiftYM(st.mes,-1),1).toLowerCase()} (${tE-tP>0?'+':''}${fmt(tE-tP,0)} t)<br>${['JB','PB','PI'].map(u=>u+' '+fmt(ton(E.filter(x=>x.u===u)),1)+' t').join(' · ')}</small>`;
+ bars('cMo','r',E,{color:'#FDB952'});
+ document.getElementById('dE').textContent=`MTRs de ${ymLab(st.mes,1).toLowerCase()} (${E.length})`;
+ document.getElementById('cdE').innerHTML=E.length?E.map(x=>`<article class="cd" style="border-top-color:${GC[x.g]}"><span class="tp">${esc(x.r||'Resíduo não informado')}</span><h4>MTR ${esc(x.mtr||'—')}</h4>
+ <dl><dt>Unidade</dt><dd>${esc(UN[x.u]||x.u)}</dd><dt>Data</dt><dd>${br(x.dt)}</dd><dt>Classe</dt><dd>${esc(x.cl)}</dd><dt>Quantidade</dt><dd>${qtxt(x)}</dd><dt>Destinador</dt><dd>${esc(x.de||'—')}</dd><dt>Tratamento</dt><dd>${esc(x.tr)}</dd><dt>Situação</dt><dd>${stB(x.s)}</dd><dt>CDF</dt><dd>${esc(x.cdf||'—')}</dd></dl>
+ <a href="${SITE}${x.id}" target="_blank" rel="noopener">Abrir no SharePoint</a></article>`).join(''):'<div class="empty">Nenhum MTR neste mês com os filtros atuais.</div>';}
+document.getElementById('ms').addEventListener('change',e=>{st.mes=e.target.value;save();destaques()});
+document.getElementById('mp').addEventListener('click',()=>{const m=shiftYM(st.mes,-1);if(m>=shiftYM(curYM,-35)){st.mes=m;save();destaques()}});
+document.getElementById('mn').addEventListener('click',()=>{const m=shiftYM(st.mes,1);if(m<=curYM){st.mes=m;save();destaques()}});
+
+const BK=[['salvo30','Salvos há mais de 30 dias, sem recebimento','#DF4636',x=>x.s==='Salvo'&&x.dt&&x.dt<addD(-30)],
+ ['salvo','Salvos há até 30 dias','#FDB952',x=>x.s==='Salvo'&&!(x.dt&&x.dt<addD(-30))],
+ ['semcdf','Recebidos sem CDF','#FDB952',x=>x.s==='Recebido'&&!x.cdf],
+ ['conf','Quantidade ou data a conferir','#a7b2ad',x=>ativo(x)&&!!x.fl],
+ ['sem','Sem situação','#a7b2ad',x=>x.s==='(em branco)']];
+function pendencias(){
+ const L=rows();
+ document.getElementById('bk').innerHTML=BK.map(([k,l,c,f])=>`<button style="--c:${c}" data-b="${k}" aria-pressed="${st.bk===k}"><b>${L.filter(f).length}</b><span>${l}</span></button>`).join('');
+ const b=BK.find(x=>x[0]===st.bk)||BK[0];
+ const list=L.filter(b[3]).sort((x,y)=>(x.dt||'0').localeCompare(y.dt||'0'));
+ document.getElementById('bkT').textContent=`${b[1]} (${list.length})`;
+ document.getElementById('tB').innerHTML=table(list,COLS,0,b[0]==='conf');}
+document.getElementById('bk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.bk=b.dataset.b;pendencias()}});
+
+const PS=50;
+function sorted(){const [k,d]=st.sort;return rows().sort((a,b)=>{const x=a[k]??'',y=b[k]??'';if(x===''&&y!=='')return 1;if(x!==''&&y==='')return -1;return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'pt',{numeric:true}))*d})}
+function lista(){
+ const L=sorted();const pages=Math.max(1,Math.ceil(L.length/PS));if(st.page>=pages)st.page=0;
+ document.getElementById('ls').textContent=`${L.length} MTRs no filtro atual (inclui cancelados, se não filtrar a situação). Clique no título da coluna para ordenar.`;
+ document.getElementById('tL').innerHTML=table(L.slice(st.page*PS,st.page*PS+PS),COLS,1);
+ document.getElementById('pg').innerHTML=pages>1?`<button data-p="-1" ${st.page?'':'disabled'}>Anterior</button><span>Página ${st.page+1} de ${pages}</span><button data-p="1" ${st.page<pages-1?'':'disabled'}>Próxima</button>`:'';}
+document.getElementById('tL').addEventListener('click',e=>{const h=e.target.closest('th[data-s]');if(!h)return;const k=h.dataset.s;st.sort=[k,st.sort[0]===k?-st.sort[1]:1];st.page=0;lista()});
+document.getElementById('pg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){st.page+=+b.dataset.p;lista();document.getElementById('v-lista').scrollIntoView()}});
+document.getElementById('cp').addEventListener('click',async e=>{
+ const h=['ID','MTR','Data','Safra','Unidade','Resíduo','Código','Classe','Estado físico','Quantidade','Unidade de medida','Toneladas','Transportador','Destinador','Tratamento','Grupo de destino','Situação','CDF','O que conferir'];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const t=[h.join(';')].concat(sorted().map(x=>[x.id,x.mtr,br(x.dt),x.sf,x.u,x.r,x.cod,x.cl,x.es,x.q==null?'':String(x.q).replace('.',','),x.un,x.t==null?'':String(+x.t.toFixed(4)).replace('.',','),x.tp,x.de,x.tr,x.g,x.s,x.cdf,x.fl].map(q).join(';'))).join('\n');
+ try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado – cole no Excel'}catch(err){e.target.textContent='Não foi possível copiar'}
+ setTimeout(()=>e.target.textContent='Copiar tabela (CSV)',2500)});
+
+function render(){
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+st.view));
+ document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+st.view));
+ ({visao,destaques,pendencias,lista})[st.view]();}
+document.getElementById('ft').addEventListener('click',e=>{const h=document.getElementById('fr').classList.toggle('hide');e.target.setAttribute('aria-expanded',!h)});
+function upd(){st.page=0;save();drawOpts();chips();render()}
+function route(){const h=location.hash.slice(1);st.view=['visao','destaques','pendencias','lista'].includes(h)?h:'visao';render()}
+
+/* tema */
+const tb=document.getElementById('tema');
+const isDark=()=>document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Tema claro':'Tema escuro';try{localStorage.setItem('painelMtrTema',t)}catch(e){}};
+try{const t=localStorage.getItem('painelMtrTema');if(t)setT(t);else tb.textContent=isDark()?'Tema claro':'Tema escuro'}catch(e){}
+tb.addEventListener('click',()=>setT(isDark()?'light':'dark'));
+
+/* guia */
+const TS=[
+ ['#tabs','visao','Quatro páginas','Use os botões coloridos para trocar de página: Visão geral, Destaques do mês, Pendências e Lista completa.'],
+ ['.fb','visao','Filtros','Escolha uma ou várias opções em cada filtro: unidade, safra, situação, tipo de resíduo, classe, tratamento, destinador e outros. Os filtros valem para todas as páginas.'],
+ ['#chips','visao','Filtros ativos','Aqui aparecem os filtros em uso e quantos MTRs sobraram. Clique num filtro para tirá-lo ou em Limpar filtros.'],
+ ['#kp','visao','Números principais','MTRs emitidos, toneladas destinadas, percentual com valorização e percentual Classe I. Os cancelados ficam de fora. Clique num cartão para filtrar.'],
+ ['#cM','visao','Toneladas por mês','Cada coluna é um mês, pela data do MTR. Clique numa coluna para ver os destaques daquele mês.'],
+ ['#cT','visao','Gráficos que filtram','Clique numa barra (resíduo, tratamento, destinador, classe, unidade ou safra) para filtrar por ela. Clique de novo para tirar.'],
+ ['.mh','destaques','Destaques do mês','Escolha o mês aqui. A página mostra as toneladas do mês, a comparação com o mês anterior e um cartão para cada MTR.'],
+ ['#bk','pendencias','Pendências e conferência','MTRs salvos que o destinador ainda não recebeu, recebidos sem CDF e registros com quantidade em litros, em unidades ou suspeita. Clique num bloco para ver a lista.'],
+ ['#cp','lista','Lista completa','Clique no título de uma coluna para ordenar. Abrir leva ao item no list e o botão copia a tabela para o Excel.']];
+let ti=0;const tov=document.getElementById('tov'),thl=document.getElementById('thl'),tcd=document.getElementById('tcd');
+function tPos(){const el=document.querySelector(TS[ti][0]);if(!el)return;const r=el.getBoundingClientRect(),p=6;
+ Object.assign(thl.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+p*2+'px',height:Math.min(r.height,innerHeight*.6)+p*2+'px'});
+ const ch=tcd.offsetHeight,below=r.top+Math.min(r.height,innerHeight*.6)+18;
+ tcd.style.top=(below+ch<innerHeight?below:Math.max(12,r.top-ch-18))+'px';
+ tcd.style.left=Math.max(12,Math.min(r.left,innerWidth-tcd.offsetWidth-12))+'px'}
+function tGo(i){ti=i;const [s,v,h,x]=TS[i];if(st.view!==v){location.hash=v}
+ document.getElementById('tSt').textContent=`Passo ${i+1} de ${TS.length}`;document.getElementById('tTi').textContent=h;document.getElementById('tTx').textContent=x;
+ document.getElementById('tB').disabled=!i;document.getElementById('tN').textContent=i===TS.length-1?'Concluir':'Próximo';
+ if(s==='.fb'&&innerWidth<=760)document.getElementById('fr').classList.remove('hide');
+ setTimeout(()=>{const el=document.querySelector(s);if(el){const r=el.getBoundingClientRect();scrollBy({top:r.top-innerHeight*.25,behavior:'instant'})}tPos()},80)}
+function tOpen(){tov.classList.add('on');tGo(0);document.getElementById('tN').focus()}
+function tClose(){tov.classList.remove('on');try{localStorage.setItem('painelMtrGuia','1')}catch(e){}}
+document.getElementById('guia').addEventListener('click',tOpen);
+document.getElementById('tX').addEventListener('click',tClose);
+document.getElementById('tB').addEventListener('click',()=>ti&&tGo(ti-1));
+document.getElementById('tN').addEventListener('click',()=>ti<TS.length-1?tGo(ti+1):tClose());
+addEventListener('keydown',e=>{if(!tov.classList.contains('on'))return;if(e.key==='Escape')tClose();if(e.key==='ArrowRight')document.getElementById('tN').click();if(e.key==='ArrowLeft')document.getElementById('tB').click()});
+addEventListener('resize',()=>tov.classList.contains('on')&&tPos());addEventListener('scroll',()=>tov.classList.contains('on')&&tPos(),{passive:true});
+addEventListener('hashchange',()=>{route();if(!tov.classList.contains('on'))document.getElementById('tabs').scrollIntoView({block:'start'})});
+const nt=document.getElementById('nt');
+document.getElementById('chips').innerHTML='<span class="cnt">Carregando…</span>';
+carregar().then(()=>{
+ const c=CARGA?new Date(CARGA):null;
+ nt.textContent=`Dados do list MTR_USA (site MEIO AMBIENTE): ${R.length} MTRs, copiados em ${c?c.toLocaleDateString('pt-BR')+' às '+c.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—'}. A cópia é atualizada todo dia de manhã. Toneladas: quantidades em TN e em KG (convertidas). Litros, unidades e valores acima de 100 t num MTR ficam fora da soma e aparecem em Pendências › a conferir. MTRs cancelados não entram nos números.`;
+ drawOpts();chips();route();
+}).catch(e=>{nt.textContent='Não foi possível carregar os dados ('+e.message+'). Tente recarregar a página.';document.getElementById('chips').innerHTML='<span class="al">Sem dados</span>'});
+let seen=0;try{seen=localStorage.getItem('painelMtrGuia')}catch(e){}if(!seen)setTimeout(tOpen,600);
+}
+</script>
+<style>.emb .suite,.emb .site{display:none}.emb .hero{padding-top:0}.emb .hb .t{padding-top:20px}</style>
+<script>if(window.self!==window.top){document.documentElement.classList.add('emb');const t=document.querySelector('.hb .t');if(t){t.insertAdjacentHTML('beforeend','<p style="margin-top:14px;display:flex;gap:8px"><button class="hbtn" onclick="document.getElementById(\'guia\').click()">Como usar</button><button class="hbtn" onclick="document.getElementById(\'tema\').click()">Trocar tema</button></p>')}}</script>
+</body>
+</html>
